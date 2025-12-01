@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  web:
+    build:
+      context: ./..
+      dockerfile: Dockerfile
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./../cmd/.env:/app/.env
+    networks:
+      - app_network
+
+networks:
+  app_network:
+    driver: bridge
